@@ -27,6 +27,20 @@ ngword.bin          a word list the game asks for (made by the script, nothing o
 
 Copy the four files to `ux0:data/smt4/` on the Vita (with VitaShell over FTP or USB). The game makes its other files and folders (the save, a cache) by itself the first time it runs.
 
+## HD textures (optional)
+
+The game can use a Citra/Azahar HD texture pack for Shin Megami Tensei IV: hand-redrawn menus, fonts, portraits and backgrounds. The pack is made by its own author, not by this port, and it is not in this repo: get it where its author publishes it, as `smt_iv_hd_12.zip`. For PlayStation button pictures, also get its add-on `playstation_buttons_flipped` (the "flipped" one matches this port's buttons).
+
+You need, on a PC, Python 3.8 or newer and Pillow 11.2 or newer (`pip install pillow`). Then, from this repo's folder:
+
+```
+python tools/hd_pack.py --pack "D:\Downloads\smt_iv_hd_12.zip" --pack "D:\Downloads\playstation_buttons_flipped.zip"
+```
+
+It writes a folder `smt4_hd_textures` next to the first pack (about 940 MB): each picture made smaller for the Vita's memory and compressed. Copy what is inside it to `ux0:data/smt4/textures/` on the Vita, so that `index.bin` sits directly in that folder (USB is much faster than FTP). Without that folder the game uses its own textures.
+
+The HD pictures show best with Upscaling at 1.5x or 2x in the settings menu (slower).
+
 ## Installing and updating
 
 1. Download the newest `smt4_iv_*.vpk` from Releases.
@@ -35,7 +49,13 @@ Copy the four files to `ux0:data/smt4/` on the Vita (with VitaShell over FTP or 
 
 ## The two screens
 
-The 3DS has two screens; the Vita has one. The top screen is the main picture. Push the right stick to see the bottom screen (its menus, the map) in a corner or full screen; push it again to go back. Menus that need the bottom screen open it by themselves.
+The 3DS has two screens; the Vita has one. The top screen is the main picture. Tap Start to see the bottom screen (its menus, the map) in a corner or full screen; tap it again to go back. Menus that need the bottom screen open it by themselves.
+
+## Controls
+
+- ✕ is the 3DS's A (OK), ○ is B (Back), □ is X, △ is Y; L and R as on the 3DS; the left stick is the Circle Pad.
+- The right stick turns the camera (left and right are the 3DS's L and R).
+- Tap Start: the bottom screen. Hold Start about half a second: the game's own Start.
 
 ## Saving
 
