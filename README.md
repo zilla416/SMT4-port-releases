@@ -37,7 +37,7 @@ You need, on a PC, Python 3.8 or newer and Pillow 11.2 or newer (`pip install pi
 python tools/hd_pack.py --pack "D:\Downloads\smt_iv_hd_12.zip" --pack "D:\Downloads\playstation_buttons_flipped.zip"
 ```
 
-It writes a folder `smt4_hd_textures` next to the first pack (about 940 MB): each picture made smaller for the Vita's memory and compressed. Copy what is inside it to `ux0:data/smt4/textures/` on the Vita, so that `index.bin` sits directly in that folder (USB is much faster than FTP). Without that folder the game uses its own textures.
+It writes a folder `textures` next to the first pack (about 940 MB): each picture made smaller for the Vita's memory and compressed, plus `index.bin`, nothing else. Copy the whole `textures` folder into `ux0:data/smt4/` on the Vita, so you get `ux0:data/smt4/textures/index.bin` (USB is much faster than FTP). Without that folder the game uses its own textures.
 
 The HD pictures show best with Upscaling at 1.5x or 2x in the settings menu (slower).
 

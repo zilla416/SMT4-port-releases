@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit 241c3475c4e7, unchanged.
+# Copied from the SMT4-port repo (private), commit 7b407c3f9cc9, unchanged.
 """A Citra/Azahar HD texture pack, converted for the SMT IV Vita port on the player's PC (PLAN.md H1, kb/features/hd-textures.md).
 
     python tools/hd_pack.py --pack <pack.zip> [--pack <another.zip> ...] [--out <folder>]
 
 Each picture named `tex1_<width>x<height>_<hash>_<format>.png` (or `..._mip0.png`; the name form: refs/azahar
-src/video_core/custom_textures/custom_tex_manager.cpp:163) becomes `<hash>.dds` in the out folder (default: smt4_hd_textures next to the
+src/video_core/custom_textures/custom_tex_manager.cpp:163) becomes `<hash>.dds` in the out folder (default: `textures` next to the
 first pack): DXT5, at twice the original texture's size when the picture is at least that big, else at the original size (the user's
 choice, 2026-12-13: "2x, compressed (Recommended)"). Later packs win for the same hash (a button-layout pack after the main pack).
 index.bin lists what was written: "SMT4HD1\\0", a u32 count, then per file a u64 hash, a u16 width and a u16 height, sorted by hash.
@@ -90,14 +90,14 @@ def main(argv=None) -> int:
 	ap.add_argument("--pack", action="append", required=True, type=Path)
 	ap.add_argument("--out", type=Path)
 	a = ap.parse_args(argv)
-	out = a.out or a.pack[0].resolve().parent / "smt4_hd_textures"
+	out = a.out or a.pack[0].resolve().parent / "textures"   # copied whole into ux0:data/smt4/
 	try:
 		written, skipped = convert(a.pack, out)
 	except (PackError, OSError, zipfile.BadZipFile) as error:
 		print(f"hd_pack: {error}", file=sys.stderr)
 		return 2
 	print(f"{written} textures written, {skipped} files skipped (not a pack picture, or a mip level above 0)")
-	print(f"done: copy {out} to ux0:data/smt4/textures/ on your Vita")
+	print(f"done: copy the folder {out} into ux0:data/smt4/ on your Vita (it becomes ux0:data/smt4/textures)")
 	return 0
 
 
