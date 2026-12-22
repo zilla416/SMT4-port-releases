@@ -27,6 +27,18 @@ ngword.bin          a word list the game asks for (made by the script, nothing o
 
 Copy the four files to `ux0:data/smt4/` on the Vita (with VitaShell over FTP or USB). The game makes its other files and folders (the save, a cache) by itself the first time it runs.
 
+## Movies (optional)
+
+The game's animated movies need to be converted once on your PC, from your own game data. Without this step the game skips them, as before.
+
+You need Python 3.8 or newer and ffmpeg (on Windows: `winget install Gyan.FFmpeg`, then open a new command window). Then, from this repo's folder, with the `romfs.bin` you made above:
+
+```
+python tools/movie_convert.py "D:\3DS\smt4_vita_data\romfs.bin" "D:\3DS\smt4_movies"
+```
+
+It takes a few minutes and makes 26 `.mp4` files (about 125 MB). Copy them into a new folder `ux0:data/smt4/movies/` on the Vita. The other file, `report.json`, can stay on the PC. Needs test build 00.26 or newer.
+
 ## HD textures (optional)
 
 The game can use a Citra/Azahar HD texture pack for Shin Megami Tensei IV: hand-redrawn menus, fonts, portraits and backgrounds. The pack is made by its own author, not by this port, and it is not in this repo: get it where its author publishes it, as `smt_iv_hd_12.zip`. For PlayStation button pictures, also get its add-on `playstation_buttons_flipped` (the "flipped" one matches this port's buttons).
