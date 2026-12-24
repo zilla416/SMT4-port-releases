@@ -41,17 +41,18 @@ It takes a few minutes and makes 26 `.mp4` files (about 125 MB). Copy them into 
 
 ## HD textures (optional)
 
-The game can use a Citra/Azahar HD texture pack for Shin Megami Tensei IV: hand-redrawn menus, fonts, portraits and backgrounds. The pack is made by its own author, not by this port, and it is not in this repo: get it where its author publishes it, as `smt_iv_hd_12.zip`. For PlayStation button pictures, also get its add-on `playstation_buttons_flipped` (the "flipped" one matches this port's buttons).
+The game can use a Citra/Azahar HD texture pack for Shin Megami Tensei IV: hand-redrawn menus, fonts, portraits and backgrounds. The pack is made by its own author, not by this port, and it is not in this repo: get it where its author publishes it, as `smt_iv_hd_12.zip`. The button pictures are PlayStation ones in any case: the port paints them itself (from test build 00.28 on; for 00.26 and older, also get the pack's add-on `playstation_buttons_flipped`).
 
 You need, on a PC, Python 3.8 or newer and Pillow 11.2 or newer (`pip install pillow`). Then, from this repo's folder:
 
 ```
-python tools/hd_pack.py --pack "D:\Downloads\smt_iv_hd_12.zip" --pack "D:\Downloads\playstation_buttons_flipped.zip"
+python tools/hd_pack.py --pack "D:\Downloads\smt_iv_hd_12.zip"
 ```
 
-It writes a folder `textures` next to the first pack (about 940 MB): each picture made smaller for the Vita's memory and compressed, plus `index.bin`, nothing else. Copy the whole `textures` folder into `ux0:data/smt4/` on the Vita, so you get `ux0:data/smt4/textures/index.bin` (USB is much faster than FTP). Without that folder the game uses its own textures.
+It writes a folder `textures` next to the first pack (about 940 MB): each picture made smaller for the Vita's memory and compressed, plus `index.bin`, nothing else. Copy the whole `textures` folder into `ux0:data/smt4/` on the Vita, so you get `ux0:data/smt4/textures/index.bin` (USB is much faster than FTP). Without that folder the game uses its own textures, and "HD textures" in the settings menu is grey. With it you can switch them OFF there; that counts from the next start.
 
-The HD pictures show best with Upscaling at 1.5x or 2x in the settings menu (slower).
+The HD pictures show best with Upscaling at 2x, which is how the game starts when you have not chosen anything else. Is a place too slow? Hold L + R, press Select, and take 1.5x or OFF on the Screen tab.
+Glow OFF in the settings menu takes away the game's own soft light: sharper and darker, in battles most of all.
 
 ## Installing and updating
 

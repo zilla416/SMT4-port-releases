@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit b79d0466dd32, unchanged.
+# Copied from the SMT4-port repo (private), commit d93fe5cd1133, unchanged.
 """The game's .moflex movies to MP4 for the Vita's own player (kb/adr/0022), run on the player's PC.
 
     python tools/movie_convert.py <romfs.bin> <out folder outside this repo> [--ffmpeg PATH] [--probe-with PATH] [--threads N]
@@ -23,6 +23,7 @@ import argparse
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -98,8 +99,22 @@ def main(argv=None):
 		print(f"refused: {out} is inside the repo; the movies are game data", file=sys.stderr)
 		return 1
 	probe = args.probe_with or str(Path(args.ffmpeg).with_name("ffprobe" + Path(args.ffmpeg).suffix))
+	try:
+		jobs = plan(args.image, out)
+	except OSError as e:
+		print(f"cannot read {args.image}: {e.strerror}. Give the path of your romfs.bin.", file=sys.stderr)
+		return 1
+	except (rr.NotRomFS, struct.error, UnicodeDecodeError) as e:
+		print(f"{args.image} is not a romfs.bin ({e})", file=sys.stderr)
+		return 1
+	if not jobs:
+		print(f"no movies (.moflex) in {args.image}", file=sys.stderr)
+		return 1
+	for name, tool, flag in (("ffmpeg", args.ffmpeg, "--ffmpeg"), ("ffprobe", probe, "--probe-with")):
+		if not shutil.which(tool):
+			print(f"{name} not found ({tool}). Install ffmpeg, or give its path with {flag}.", file=sys.stderr)
+			return 1
 	out.mkdir(parents=True, exist_ok=True)
-	jobs = plan(args.image, out)
 	items = []
 	work = Path(tempfile.mkdtemp(dir=out))   # the low-priority command files (low_priority), removed at the end
 	with open(args.image, "rb") as f:
