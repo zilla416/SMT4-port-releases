@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit d93fe5cd1133, unchanged.
+# Copied from the SMT4-port repo (private), commit c0ca8c4c97bd, unchanged.
 """The game's .moflex movies to MP4 for the Vita's own player (kb/adr/0022), run on the player's PC.
 
     python tools/movie_convert.py <romfs.bin> <out folder outside this repo> [--ffmpeg PATH] [--probe-with PATH] [--threads N]
@@ -105,7 +105,7 @@ def main(argv=None):
 		print(f"cannot read {args.image}: {e.strerror}. Give the path of your romfs.bin.", file=sys.stderr)
 		return 1
 	except (rr.NotRomFS, struct.error, UnicodeDecodeError) as e:
-		print(f"{args.image} is not a romfs.bin ({e})", file=sys.stderr)
+		print(f"{args.image} is not a romfs.bin ({' '.join(str(e).split())})", file=sys.stderr)   # one line, whatever a damaged name holds
 		return 1
 	if not jobs:
 		print(f"no movies (.moflex) in {args.image}", file=sys.stderr)

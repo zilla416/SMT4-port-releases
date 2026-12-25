@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit 5ee7dcc15a6a, unchanged.
+# Copied from the SMT4-port repo (private), commit c0ca8c4c97bd, unchanged.
 """The four data files the SMT IV Vita port reads, made from your own decrypted dumps (kb/adr/0028; tested by tools/tests/test_player_data.py).
 
     python tools/player_data.py --game <your SMT IV (USA) dump: .3ds/.cci, .cia or .cxi, decrypted> --update <the v1.2.0 update, decrypted .cia>
@@ -25,6 +25,16 @@ from tools import romfs_extract as rx   # noqa: E402
 from tools import system_archives as sa   # noqa: E402
 
 FILES = ("romfs.bin", "romfs_update.bin", "icon.bin", "ngword.bin")
+GAME = "AMXE"   # the last four letters of the code a dump carries: Shin Megami Tensei IV, USA (db/facts/project.json: CTR-P-AMXE, the update CTR-U-AMXE)
+OTHERS = {"BG4E": "Shin Megami Tensei IV: Apocalypse (USA)"}   # db/facts/project.json smt4a: CTR-P-BG4E
+
+
+def right_game(path: Path, what: str) -> None:
+	"""The port's program is the USA game's: another region's or another game's files would look right and not work."""
+	code = rx.product_code(path)
+	if code and code[-4:] != GAME:
+		name = OTHERS.get(code[-4:]) or ("Shin Megami Tensei IV of another region" if code[-4:-1] == GAME[:3] else "another game")
+		raise rx.DumpError(f"the {what} dump {path} is {name} ({code}). This port needs Shin Megami Tensei IV (USA), CTR-P-{GAME}, and its update 1.2.0, CTR-U-{GAME}")
 
 
 def make(game: Path, update: Path, out: Path) -> dict:
@@ -36,6 +46,8 @@ def make(game: Path, update: Path, out: Path) -> dict:
 	rx.region(game)            # the game's RomFS is there (raises DumpError when not)
 	rx.region(update)          # the update's too
 	rx.icon_section(update)    # and the update's icon
+	right_game(game, "game")
+	right_game(update, "update")
 	out.mkdir(parents=True, exist_ok=True)
 	written = []
 	try:

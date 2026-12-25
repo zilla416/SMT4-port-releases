@@ -16,7 +16,7 @@ You need, on a PC, Python 3.8 or newer (python.org). Then, from this repo's fold
 python tools/player_data.py --game "D:\3DS\Shin Megami Tensei IV (USA).3ds" --update "D:\3DS\SMT IV update v1.2.0.cia"
 ```
 
-It checks both dumps first, then writes a folder `smt4_vita_data` next to the game dump with four files:
+It checks both dumps first (another region's game, or Apocalypse, is refused), then writes a folder `smt4_vita_data` next to the game dump with four files:
 
 ```
 romfs.bin           the game's data
@@ -25,7 +25,7 @@ icon.bin            the update's icon file
 ngword.bin          a word list the game asks for (made by the script, nothing of Nintendo's)
 ```
 
-Copy the four files to `ux0:data/smt4/` on the Vita (with VitaShell over FTP or USB). The game makes its other files and folders (the save, a cache) by itself the first time it runs.
+Copy the four files to `ux0:data/smt4/` on the Vita (with VitaShell over FTP or USB). If one is missing or did not arrive whole, the game says so on the screen when you start it. The game makes its other files and folders (the save, a cache) by itself the first time it runs.
 
 ## Movies (optional)
 
@@ -59,16 +59,18 @@ Glow OFF in the settings menu takes away the game's own soft light: sharper and 
 1. Download the newest `smt4_iv_*.vpk` from Releases.
 2. Install it with VitaShell, also over a build you have. Your `ux0:data/smt4` folder (your data files, save and settings) is not touched.
 3. The game needs `libshacccg.suprx` extracted once on your Vita (the shader compiler vitaGL uses). If you play other vitaGL ports, you have it already. Guide: https://samilops2.gitbook.io/vita-troubleshooting-guide/shader-compiler/extract-libshacccg.suprx
+4. The first start takes longer, once: a bar shows "First start: getting the graphics ready". The Vita builds what the game's pictures need, so that you do not wait for it while you play. An update can bring more of them. You may close the game meanwhile; the next start goes on from there.
 
 ## The two screens
 
-The 3DS has two screens; the Vita has one. The top screen is the main picture. Tap Start to see the bottom screen (its menus, the map) in a corner or full screen; tap it again to go back. Menus that need the bottom screen open it by themselves.
+The 3DS has two screens; the Vita has one. The top screen is the main picture. In the field, tap Start for the big map: L and R change the floor, ✕ zooms, □ goes to where you stand, the left stick or the directional buttons move it, ○ closes it. Select changes how near the small round map is. The bottom screen's menus stand on the one screen, laid out anew; a page that is not made for it yet opens the bottom screen by itself.
 
 ## Controls
 
 - ✕ is the 3DS's A (OK), ○ is B (Back), □ is X, △ is Y; L and R as on the 3DS; the left stick is the Circle Pad.
 - The right stick turns the camera (left and right are the 3DS's L and R).
-- Tap Start: the bottom screen. Hold Start about half a second: the game's own Start.
+- Tap Start in the field: the big map. Hold it about half a second there: the game's own Start. Everywhere else Start is the game's own at once.
+- Select in the field: the small map's zoom.
 
 ## Saving
 
@@ -76,5 +78,6 @@ Your save lives in `ux0:data/smt4/save`. Copy that folder somewhere safe before 
 
 ## Reporting a problem
 
-- Say what happened and where in the game, and which build (the release name, for example `00.16`).
+- Say what happened and where in the game, and which build: the number at the top right of the settings menu (L + R + Select), for example `00.32`. It is in the log too.
 - Right after it happens, copy `ux0:data/smt4/log.txt` from the Vita and send it. The log is written while the game runs and is replaced at the next start.
+- Did the picture stand still for a moment at a new place? Then send `ux0:data/smt4/cache/new_shaders.txt` too, if it is there: it names what the first start did not know yet.

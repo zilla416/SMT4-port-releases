@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit 5ee7dcc15a6a, unchanged.
+# Copied from the SMT4-port repo (private), commit c0ca8c4c97bd, unchanged.
 """The level-3 RomFS straight out of a decrypted dump (kb/adr/0008): the bytes the game reads, which port/services.c serves as `romfs.bin`.
 
     python tools/romfs_extract.py info --from <a decrypted .cci, .cia or .cxi>
@@ -105,6 +105,14 @@ def _header(handle, path, base):
 		raise DumpError(f"{path}: this NCCH is encrypted (decrypt the dump first; this tool does no cryptography)")
 	version = struct.unpack_from("<H", h, 0x112)[0]
 	return h, 1 if version == 1 else 0x200 << h[0x18E]   # n3ds.py _ncch_program
+
+
+def product_code(path):
+	"""What the dump calls itself, e.g. "CTR-P-AMXE": 16 bytes at 0x150 of its NCCH header (refs/azahar src/core/file_sys/ncch_container.h product_code); "" when it says nothing."""
+	with open(path, "rb") as handle:
+		base, _size = _ncch(handle, path)
+		h, _unit = _header(handle, path, base)
+	return h[0x150:0x160].split(b"\0")[0].decode("ascii", "replace").strip()
 
 
 def icon_section(path):
