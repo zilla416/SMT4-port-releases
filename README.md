@@ -58,9 +58,10 @@ The game makes its other files and folders (the save, a cache) by itself the fir
 
 ## Controls
 
-- ✕ is the 3DS's A (OK), ○ is B (Back), □ is X, △ is Y. L, R and the left stick are as on the 3DS, and the right stick turns the camera.
+- ✕ is the 3DS's A (OK), ○ is B (Back), □ is X, △ is Y. Rather as on a 3DS, with ○ for A and ✕ for B? Settings menu, tab Controls, Button layout: Nintendo (from 00.33 on). L, R and the left stick are as on the 3DS, and the right stick turns the camera.
 - In the field: tap Start for the big map, hold it for the game's own Start. Select changes how near the small map is.
 - L + R and Select together: the settings menu (Upscaling, Glow, HD textures, FPS counter and more). A place too slow? Take 1.5x or OFF at Upscaling.
+- The settings menu's tab Debug (from 00.33 on) takes you to any place of the game by name, to look at a spot again. A story scene may start there: do not save over your own game.
 
 The bottom screen's menus stand on the Vita's one screen, laid out anew. A page that is not made for it yet opens the bottom screen by itself.
 
