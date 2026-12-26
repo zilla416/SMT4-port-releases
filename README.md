@@ -73,7 +73,7 @@ Your save is the folder `ux0:data/smt4/save`. Copy it somewhere safe before you 
 
 ## Reporting a problem
 
-- In https://discord.gg/TGetAmNaHE #feedback say what happened and where in the game, and which build (the number at the top right of the settings menu, for example `00.32`).
+- In https://discord.gg/TGetAmNaHE #feedback say what happened and where in the game, and which build (the number at the top right of the settings menu, for example `00.34`).
 - Right after it happens, copy `ux0:data/smt4/log.txt` from the Vita and send it. The log goes on over several starts, and begins anew by itself when it has grown to about 4 MB.
 - Did the picture stand still for a moment at a new place? Then send `ux0:data/smt4/cache/new_shaders.txt` too, if it is there.
 - For speed: a photo with the FPS counter on helps.
