@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copied from the SMT4-port repo (private), commit 7b407c3f9cc9, unchanged.
+# Copied from the SMT4-port repo (private), commit 8d542feeb821, unchanged.
 """A Citra/Azahar HD texture pack, converted for the SMT IV Vita port on the player's PC (PLAN.md H1, kb/features/hd-textures.md).
 
     python tools/hd_pack.py --pack <pack.zip> [--pack <another.zip> ...] [--out <folder>]
@@ -24,7 +24,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 REPO = Path(__file__).resolve().parents[1]
 NAME = re.compile(r"(?:^|/)tex1_(\d+)x(\d+)_([0-9A-Fa-f]{16})_(\d+)(?:_mip(\d+))?\.png$")
@@ -38,6 +38,16 @@ class PackError(Exception):
 def target_size(w: int, h: int, pw: int, ph: int) -> tuple[int, int]:
 	"""2x the original when the picture has the pixels for it, else the original size."""
 	return (2 * w, 2 * h) if pw >= 2 * w and ph >= 2 * h else (w, h)
+
+
+def shrink(im: Image.Image, size: tuple[int, int]) -> Image.Image:
+	"""The average of what lies under each point, colours by how solid they are. Not Lanczos, as until 2026-12-27: it overshoots beside an edge, and every letter had a faint second outline (the
+	user's pictures). A point with nothing under it gets the colour beside it: DXT5 packs 4 x 4 points with two colours between them, and black ones that nobody sees darken the letter's edge."""
+	seen = im.convert("RGBa").resize(size, Image.BOX)
+	near = Image.merge("RGBa", [c.filter(ImageFilter.BoxBlur(3)) for c in seen.split()]).convert("RGBA")
+	out, solid = seen.convert("RGBA"), seen.split()[3]
+	near.putalpha(0)
+	return Image.composite(out, near, solid.point(lambda v: 255 if v else 0))
 
 
 def collect(packs: list[Path]) -> tuple[dict, int]:
@@ -73,7 +83,7 @@ def convert(packs: list[Path], out: Path) -> tuple[int, int]:
 			im = Image.open(io.BytesIO(z.read(name))).convert("RGBA")
 			tw, th = target_size(w, h, im.width, im.height)
 			if im.size != (tw, th):
-				im = im.resize((tw, th), Image.LANCZOS)
+				im = shrink(im, (tw, th))
 			im = im.transpose(Image.FLIP_TOP_BOTTOM)   # the renderer keeps game textures bottom row first, as the 3DS (the user's Vita pictures, 2026-12-13)
 			im.save(out / f"{hv:016x}.dds", "DDS", pixel_format="DXT5")
 			index.append((hv, tw, th))
